@@ -1,2 +1,48 @@
-'pytest' is not recognized as an internal or external command,
-operable program or batch file.
+============================= test session starts =============================
+platform win32 -- Python 3.14.10, pytest-8.4.2, pluggy-1.7.0
+rootdir: C:\Users\Dell\F.CSM.313\F.CSA313.Lab013
+configfile: pyproject.toml
+plugins: hypothesis-6.170.36, platformdirs-4.15.1, cov-7.1.0
+collected 23 items
+
+tests_hypothesis\test_properties.py ......................F              [100%]
+
+================================== FAILURES ===================================
+______________________ test_total_score_lab_high_raises _______________________
+
+    @pytest.mark.xfail(strict=True, reason="calc.py: lab>50 \u0448\u0430\u043b\u0433\u0430\u043d\u0430, \u0441\u043f\u0435\u043a 0-40 (lab=41 ValueError \u04e9\u0433\u04e9\u0445 \u0451\u0441\u0442\u043e\u0439)")
+>   @example(
+              
+        fields={"att": 0.0, "lab": 0.0, "quiz1": 0.0, "quiz2": 0.0, "exam": 0.0},
+        bad=41.0,
+    )
+
+tests_hypothesis\test_properties.py:183: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\AppData\Local\Programs\Python\Python314\Lib\site-packages\hypothesis\core.py:1752: in _raise_to_user
+    raise the_error_hypothesis_found
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fields = {'att': 0.0, 'exam': 0.0, 'lab': 0.0, 'quiz1': 0.0, ...}, bad = 41.0
+
+    @pytest.mark.xfail(strict=True, reason="calc.py: lab>50 \u0448\u0430\u043b\u0433\u0430\u043d\u0430, \u0441\u043f\u0435\u043a 0-40 (lab=41 ValueError \u04e9\u0433\u04e9\u0445 \u0451\u0441\u0442\u043e\u0439)")
+    @example(
+        fields={"att": 0.0, "lab": 0.0, "quiz1": 0.0, "quiz2": 0.0, "exam": 0.0},
+        bad=41.0,
+    )
+    @given(fields=valid_fields, bad=_out_of_range("lab", "high"))
+    def test_total_score_lab_high_raises(fields, bad):
+        args = dict(fields)
+        args["lab"] = bad
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+E       Failing explicit example: test_total_score_lab_high_raises(
+E           fields={'att': 0.0, 'lab': 0.0, 'quiz1': 0.0, 'quiz2': 0.0, 'exam': 0.0},
+E           bad=41.0,
+E       )
+
+tests_hypothesis\test_properties.py:191: Failed
+=========================== short test summary info ===========================
+FAILED tests_hypothesis/test_properties.py::test_total_score_lab_high_raises
+======================== 1 failed, 22 passed in 3.60s =========================
