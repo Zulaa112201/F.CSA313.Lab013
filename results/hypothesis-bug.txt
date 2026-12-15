@@ -1,0 +1,58 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0
+rootdir: /home/claude/lab13-autogen
+configfile: pyproject.toml
+plugins: hypothesis-6.170.36, platformdirs-4.15.1, cov-7.1.0
+collected 23 items
+
+tests_hypothesis/test_properties.py ................F......              [100%]
+
+=================================== FAILURES ===================================
+________ test_total_score_out_of_range_raises_for_each_field[lab-high] _________
+
+field = 'lab', side = 'high'
+
+    @pytest.mark.parametrize("side", ["low", "high"])
+    @pytest.mark.parametrize("field", FIELDS)
+    def test_total_score_out_of_range_raises_for_each_field(field, side):
+        @given(fields=valid_fields, bad=_out_of_range(field, side))
+        def check(fields, bad):
+            args = dict(fields)
+            args[field] = bad
+            with pytest.raises(ValueError):
+                calc.total_score(**args)
+    
+>       check()
+
+tests_hypothesis/test_properties.py:167: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests_hypothesis/test_properties.py:161: in check
+    def check(fields, bad):
+               ^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fields = {'att': 0.0, 'exam': 0.0, 'lab': 0.0, 'quiz1': 0.0, ...}, bad = 41.0
+
+    @given(fields=valid_fields, bad=_out_of_range(field, side))
+    def check(fields, bad):
+        args = dict(fields)
+        args[field] = bad
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+E       Failing test case: check(
+E           fields={'att': 0.0,
+E               'lab': 0.0,
+E               'quiz1': 0.0,
+E               'quiz2': 0.0,
+E               'exam': 0.0},  # or any other generated value
+E           bad=41.0,
+E       )
+E       Explanation:
+E           These lines were always and only run by failing test cases:
+E               /home/claude/lab13-autogen/calc.py:64
+
+tests_hypothesis/test_properties.py:164: Failed
+=========================== short test summary info ============================
+FAILED tests_hypothesis/test_properties.py::test_total_score_out_of_range_raises_for_each_field[lab-high]
+========================= 1 failed, 22 passed in 1.12s =========================
