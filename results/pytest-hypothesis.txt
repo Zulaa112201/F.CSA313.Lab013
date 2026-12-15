@@ -1,14 +1,14 @@
-============================= test session starts ==============================
-platform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0
-rootdir: /home/claude/lab13-autogen
+======================================= test session starts ========================================
+platform linux -- Python 3.14.11, pytest-8.4.2, pluggy-1.7.0
+rootdir: /sessions/rcw-015e29kptb5mavzxwzgau9hv/mnt/F.CSA313.Lab013
 configfile: pyproject.toml
-plugins: hypothesis-6.170.36, platformdirs-4.15.1, cov-7.1.0
+plugins: hypothesis-6.170.36, cov-7.1.0, platformdirs-4.15.1
 collected 23 items
 
-tests_hypothesis/test_properties.py ......................x              [100%]
+tests_hypothesis/test_properties.py ......................x                                  [100%]
 
-================================ tests coverage ================================
-_______________ coverage: platform linux, python 3.13.18-final-0 _______________
+========================================== tests coverage ==========================================
+_________________________ coverage: platform linux, python 3.14.11-final-0 _________________________
 
 Name      Stmts   Miss Branch BrPart  Cover   Missing
 -----------------------------------------------------
@@ -16,4 +16,4 @@ calc.py      39      0     30      0   100%
 -----------------------------------------------------
 TOTAL        39      0     30      0   100%
 Coverage JSON written to file results/cov-hypothesis.json
-======================== 22 passed, 1 xfailed in 1.46s =========================
+================================== 22 passed, 1 xfailed in 1.75s ===================================
