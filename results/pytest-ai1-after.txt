@@ -1,15 +1,15 @@
-============================= test session starts ==============================
-platform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0
-rootdir: /home/claude/lab13-autogen
+============================= test session starts =============================
+platform win32 -- Python 3.14.10, pytest-8.4.2, pluggy-1.7.0
+rootdir: C:\Users\Dell\F.CSM.313\F.CSA313.Lab013
 configfile: pyproject.toml
 plugins: hypothesis-6.170.36, platformdirs-4.15.1, cov-7.1.0
 collected 62 items
 
-tests_ai1/test_calc.py ...............................................x. [ 79%]
+tests_ai1\test_calc.py ...............................................x. [ 79%]
 .xxxx........                                                            [100%]
 
-================================ tests coverage ================================
-_______________ coverage: platform linux, python 3.13.18-final-0 _______________
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.14.10-final-0 _______________
 
 Name      Stmts   Miss Branch BrPart  Cover   Missing
 -----------------------------------------------------
@@ -17,4 +17,4 @@ calc.py      39      0     30      0   100%
 -----------------------------------------------------
 TOTAL        39      0     30      0   100%
 Coverage JSON written to file results/cov-ai1-after.json
-======================== 57 passed, 5 xfailed in 0.17s =========================
+======================== 57 passed, 5 xfailed in 1.52s ========================
