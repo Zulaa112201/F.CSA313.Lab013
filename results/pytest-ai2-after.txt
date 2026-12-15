@@ -1,0 +1,21 @@
+======================================= test session starts ========================================
+platform linux -- Python 3.14.11, pytest-8.4.2, pluggy-1.7.0
+rootdir: /sessions/rcw-015e29kptb5mavzxwzgau9hv/mnt/F.CSA313.Lab013
+configfile: pyproject.toml
+plugins: hypothesis-6.170.36, cov-7.1.0, platformdirs-4.15.1
+collected 127 items
+
+tests_ai2/test_calc.py ...................................................x......            [ 45%]
+tests_ai2/test_extra_boundaries.py ......................................................... [ 90%]
+xxx.........                                                                                 [100%]
+
+========================================== tests coverage ==========================================
+_________________________ coverage: platform linux, python 3.14.11-final-0 _________________________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      0     30      0   100%
+-----------------------------------------------------
+TOTAL        39      0     30      0   100%
+Coverage JSON written to file results/cov-ai2-after.json
+================================== 123 passed, 4 xfailed in 0.68s ==================================
